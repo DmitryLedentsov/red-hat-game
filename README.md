@@ -16,11 +16,11 @@ The game starts in survival mode with the wolf enabled. Reach grandmother's cott
 
 ## Rendering
 
-A small procedural XYZ mesh replaces the four-direction character sprites. Its world-space yaw follows actual movement continuously; legs step independently and the cape and pointed hood have flat-shaded facets. The camera retains its close perspective with a 69-degree downward pitch so the figurine remains readable. Trunk silhouettes now extend to their ground anchor, with small irregular root footprints and soft contact shadows rather than radial root strokes. Footprints follow movement direction in world space. Cached texture mip levels and a cached ground/shadow pass when the camera is settled reduce repeated resampling. All geometry is sorted in one Canvas2D pass; the old study-only WebGL atlas is removed from this revision to avoid conflicting layering. No external dependencies.
+Red uses 104 cached antialiased 2D frames across eight screen-relative directions (idle + six walk + six run frames per direction). Movement determines facing with angular hysteresis; opposite side views are mirrored. The camera retains its close 69-degree downward perspective. The sprite is anchored at the feet; its horizontal bands are assigned camera-space depth using the vertical billboard projection. Trunks with possible sprite overlap are split at the actor band depths; trunks near the wolf have additional depth subdivisions. Ground-contact art, world-space footprints and cached texture mip levels remain. All elements share one Canvas2D queue. No external dependencies.
 
 ## Verification and limitations
 
-Chromium software Canvas2D at 1500×900: keyboard movement in different directions, continuous yaw, inverse ground projection, wolf-mode toggle, and transition from watch to hunt/windup observed; no runtime errors in these checks. Short movement sample about 40–43 FPS with p95 33.4 ms after adaptive quality reduction; not locked 60 FPS. Full survival playthrough, physical mobile and hardware performance not tested. The 3D character and tree contact art remain experimental.
+Chromium software Canvas2D at 1400×900: all eight keyboard directions and idle facing retention, controlled foreground/background trunk occlusion (including partial overlap), wolf transitions through watch, hunt, windup, strike and recovery, and JavaScript syntax checked. No runtime errors in these checks. Short movement sample about 38 FPS with p95 33.4 ms at reduced adaptive quality. This is not a guaranteed 60 FPS; full playthrough and physical-device performance are not validated. Depth strips are an approximation, not a per-pixel depth buffer.
 
 ## DPM deployment
 
