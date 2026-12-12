@@ -1,22 +1,24 @@
-# RED — Bird's Eye
+# RED — До темноты
 
-Playable ink-and-paper 2.5D adventure, inspired by Little Red Riding Hood. Open `index.html` directly or run `python3 -m http.server 8080`. All assets are baked at startup, with no external dependencies.
+A self-contained browser survival adventure, rebuilt around a 79-degree downward perspective camera. Run `index.html` directly or `python3 -m http.server 8080`. Existing Nginx/DPM deployment works unchanged. The previous camera experiment is preserved on `archive/bird-eye-study`.
 
 ## Play
 
-Reach grandmother's cottage by any route. The stone and frozen lake are optional waypoints and checkpoints. The HUD points toward the cottage; the small bar shows stamina. The wolf has its own patrol, sight with tree occlusion, hearing, memory, tracks and bait investigation. Its moods include roaming, watching, stalking, circling, approaching, threatening, chasing and retreating. Quiet movement reduces detection; running makes noise and drains stamina. Dense groves slow pursuit. The wolf winds up, commits to a bite target, lunges, then recovers; dodging or breaking sight can defeat an attack. Ice leaves no tracks. Three bread pieces can distract the wolf. Getting caught allows retry from the last landmark.
+Reach grandmother's cottage alive. Open the illustrated map with M. A river separates the forest into two banks; use either bridge or the open ice shortcut. Running drains stamina and attracts the wolf. Dense groves slow movement and obstruct sight. Day turns to dusk at 42 seconds and night at 86 seconds; the wolf becomes faster and more perceptive. Night is not an instant loss. The map pauses simulation.
 
-- WASD/arrows or tap/drag: move
-- Shift / Бег: run while stamina lasts
-- C / Тихо: toggle quiet walking
-- E / Хлеб: drop bread
-- V / Сверху: switch between the perspective and original oblique camera without restarting
-- H: hide UI; double-click restores it
-- F3: renderer, FPS, p95/max frame time, visible objects, quality, wolf state and sensory reason
+- WASD/arrows or tap/drag — move
+- Shift / Бежать — run
+- M — map
+- F3 — FPS, p95 frame time, visible tree count, quality and wolf state
+- H — toggle interface
 
-The existing arched wolf silhouette, paper texture and minimalist deciduous forest are preserved. Four directional geometric character sprites use 52 cached antialiased frames (idle, walk, run); the independent stepped animation clock is adapted from Liminal Concept. Added cached ink pine variants, brush, rocks, stumps, lake and landmarks. The world uses deterministic chunks and an elevated orthographic camera. WebGL2 and adaptive Canvas2D fallback remain available (`?canvas=1` forces fallback). `redDebug()` exposes simulation and performance diagnostics.
+## Rendering and simulation
 
-Verified in Chromium Canvas2D: four keyboard directions and idle transitions, a stationary target caught by the telegraphed bite, a lateral dodge surviving it, direct cottage completion, and a short matched movement benchmark (old and new approximately 60 FPS, p95 16.7 ms at 1280×800). The attack tests used controlled simulation states rather than a full natural playthrough. Hardware WebGL2 and physical mobile performance not verified. Difficulty and art remain prototype tuning.
+One XYZ perspective projection for ground, trunks, horizontal pine boughs, character, house and articulated wolf; parts are sorted by camera depth. Baked graphite/pine textures and nine intermediate palette sets, adaptive Canvas2D resolution. Four directional antialiased geometric character sprites with independent idle/walk/run animation. Finite 3000×5350 world, seeded trees organized into authored groves and paths. Wolf has a rotating spine, independently planted feet, sensory memory, tracks, stalking, hunting and a committed bite with windup/recovery. The creature can cross the river. No external dependencies or assets.
+
+## Verification
+
+Chromium: no runtime errors in tested cases; perspective/inverse round trip, keyboard movement, map, phase transitions, river blocking and BFS route to cottage, controlled stationary bite and lateral dodge, win condition. Full natural playthrough, physical mobile and hardware performance not validated. Art and difficulty are experimental. The new implementation uses Canvas2D only.
 
 ## DPM deployment
 
@@ -26,10 +28,4 @@ Register this private repository with branch `master` and `compose.yml` on a DPM
 sudo dpm project add https://github.com/DmitryLedentsov/red-hat-game.git --branch master --compose-file compose.yml
 ```
 
-Default hostname: `red-hat.81-0-249-184.sslip.io`; override `PUBLIC_HOST` to match the deployment host. Deployment must be performed on the server.
-
-## Bird's-eye camera experiment
-
-The default camera is a 75-degree downward perspective projection (not a full 3D renderer). Tree trunks use projected base and crown positions, graphite-style canopy sprites are cached at startup, and snow shadows remain on the ground plane. The original oblique camera remains available via V or `?flat=1`. Pointer controls use the inverse ground projection. The existing wolf AI and journey remain; initial wolf placement was moved farther away for the overhead composition. Day/night and larger-world changes are not part of this experiment.
-
-Tested in Chromium Canvas2D at 1400×900: initial scene ~60 FPS, p95 16.7 ms, movement, camera switching and projection round-trip. Hardware WebGL2 and full playthrough not verified. The overhead wolf and foliage are visual prototypes.
+Default hostname: `red-hat.81-0-249-184.sslip.io`; override `PUBLIC_HOST` to match the deployment host.
