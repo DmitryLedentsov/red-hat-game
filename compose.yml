@@ -1,0 +1,39 @@
+services:
+  web:
+    build: .
+    expose:
+      - "8080"
+    networks:
+      - dpm-proxy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    mem_limit: 96m
+    pids_limit: 64
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    labels:
+      dpm.role: frontend
+      dpm.url: "https://${PUBLIC_HOST:-red-hat.81-0-249-184.sslip.io}/"
+      traefik.enable: "true"
+      traefik.docker.network: dpm-proxy
+      traefik.http.routers.red-hat-game-https.rule: "Host(`${PUBLIC_HOST:-red-hat.81-0-249-184.sslip.io}`)"
+      traefik.http.routers.red-hat-game-https.entrypoints: websecure
+      traefik.http.routers.red-hat-game-https.priority: "1000"
+      traefik.http.routers.red-hat-game-https.tls: "true"
+      traefik.http.routers.red-hat-game-https.tls.certresolver: letsencrypt
+      traefik.http.routers.red-hat-game-https.service: red-hat-game-web
+      traefik.http.routers.red-hat-game-http.rule: "Host(`${PUBLIC_HOST:-red-hat.81-0-249-184.sslip.io}`)"
+      traefik.http.routers.red-hat-game-http.entrypoints: web
+      traefik.http.routers.red-hat-game-http.priority: "1000"
+      traefik.http.routers.red-hat-game-http.middlewares: red-hat-game-redirect
+      traefik.http.routers.red-hat-game-http.service: red-hat-game-web
+      traefik.http.middlewares.red-hat-game-redirect.redirectscheme.scheme: https
+      traefik.http.middlewares.red-hat-game-redirect.redirectscheme.permanent: "true"
+      traefik.http.services.red-hat-game-web.loadbalancer.server.port: "8080"
+
+networks:
+  dpm-proxy:
+    external: true
