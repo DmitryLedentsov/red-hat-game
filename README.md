@@ -1,6 +1,6 @@
 # RED — Graphite Diorama
 
-Visual R&D build focused on a compressed forest corridor, tall trunks, snow-laden graphite canopy, and near-vertical perspective. Open `index.html` directly or run `python3 -m http.server 8080`. Existing Nginx/DPM deployment unchanged. Previous playable build preserved at `archive/before-graphite`.
+Playable browser survival adventure and visual R&D build focused on a compressed snowy graphite forest. Open `index.html` directly or run `python3 -m http.server 8080`. Existing Nginx/DPM deployment unchanged. Previous Graphite renderer is preserved at commit `379b262d0c796f40e9f732af49be0b90d8bf985d`.
 
 ## Controls
 
@@ -10,13 +10,17 @@ Visual R&D build focused on a compressed forest corridor, tall trunks, snow-lade
 - N / Свет — switch study lighting (day, dusk, night)
 - H — toggle interface
 - M — map
-- F3 — frame statistics and renderer
+- F3 — frame statistics
 
-Visual study starts with the wolf disabled and no death/win condition. The player can explore the existing map. The original survival mode, wolf simulation, river and day/night progression remain accessible with V. Camera altitude is reduced to 660, pitch is 86° downward and yaw is rotated. Trunks are continuous baked graphite cutouts, canopies are cached layered stamps, and shadows use feathered graphite textures. Authored tree walls and taller trees increase framing. The optional WebGL2 atlas compositor batches the study sprites; near the cottage and in survival mode the scene uses Canvas2D. `?canvas=1` forces the fallback. No external dependencies or art assets.
+The game starts in survival mode with the wolf enabled. Reach grandmother's cottage alive. V toggles the peaceful visual study. The existing wolf AI, world geometry, river crossings and day/night progression remain. Wolf anatomy and attack rules are unchanged; its graphite pattern now follows its pose and paws have ground contact shadows.
+
+## Rendering
+
+A small procedural XYZ mesh replaces the four-direction character sprites. Its world-space yaw follows actual movement continuously; legs step independently and the cape and pointed hood have flat-shaded facets. The camera retains its close perspective with a 69-degree downward pitch so the figurine remains readable. Trunk silhouettes now extend to their ground anchor, with small irregular root footprints and soft contact shadows rather than radial root strokes. Footprints follow movement direction in world space. Cached texture mip levels and a cached ground/shadow pass when the camera is settled reduce repeated resampling. All geometry is sorted in one Canvas2D pass; the old study-only WebGL atlas is removed from this revision to avoid conflicting layering. No external dependencies.
 
 ## Verification and limitations
 
-Chromium Canvas2D: movement, projected ground round-trip, light switching and wolf-mode toggle tested; no runtime errors in those tests. At 1500×900 the software renderer showed about 38 FPS and p95 33.4 ms during the final short movement test, not a locked 60 FPS. Idle study can skip unchanged frames. Hardware WebGL2 unavailable in test environment, so that path is not browser-verified. Art and performance are exploratory, not final; survival balance and complete route were not retested after the visual changes.
+Chromium software Canvas2D at 1500×900: keyboard movement in different directions, continuous yaw, inverse ground projection, wolf-mode toggle, and transition from watch to hunt/windup observed; no runtime errors in these checks. Short movement sample about 40–43 FPS with p95 33.4 ms after adaptive quality reduction; not locked 60 FPS. Full survival playthrough, physical mobile and hardware performance not tested. The 3D character and tree contact art remain experimental.
 
 ## DPM deployment
 
