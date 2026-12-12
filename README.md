@@ -1,10 +1,10 @@
-# RED — The Woods / Study I
+# RED — The Woods / Study II
 
-Interactive ink-and-paper visual study. No dependencies or external assets. Open `index.html` in a browser, or run `python3 -m http.server 8080`.
+Seamless illustrated 2.5D forest prototype. Open `index.html` in a browser or run `python3 -m http.server 8080`. All assets are embedded; no external dependencies.
 
 WASD/arrows move, Shift runs, tap/drag chooses destination. H hides UI (double-click restores it). Reset and pause are available.
 
-The forest and paper are seeded procedural Canvas 2D textures. The wolf has a continuous deforming spine, four independent stepping feet, and a head that follows the player; directional hatching is generated in local curve coordinates. The projection is an oblique XZ ground plane with depth sorting. No combat or story yet.
+The world uses deterministic streamed XZ chunks, a following elevated orthographic camera, depth-sorted tree sprites, collision and snow footprints. The art includes six hand-drawn-style generated tree cutouts, character views, a wolf head and cached ink textures. The wolf has deformable spline anatomy, independently stepping feet and a tracking head. Canvas 2D with cached assets and bounded rendering resolution. No combat or story yet.
 
 ## DPM deployment
 
