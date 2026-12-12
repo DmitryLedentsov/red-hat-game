@@ -1,12 +1,21 @@
-# RED — The Woods / Study III
+# RED — The Red Path
 
-Seamless illustrated 2.5D forest prototype with Study I's original minimal ink silhouettes and wolf art. Open `index.html` in a browser or run `python3 -m http.server 8080`. All assets are generated once at startup; no external dependencies.
+Playable ink-and-paper 2.5D adventure, inspired by Little Red Riding Hood. Open `index.html` directly or run `python3 -m http.server 8080`. All assets are baked at startup, with no external dependencies.
 
-WASD/arrows move, Shift runs, tap/drag chooses destination. H hides UI (double-click restores it). Reset and pause are available.
+## Play
 
-The world uses deterministic streamed XZ chunks, a following elevated orthographic camera, reusable tree cutouts, depth sorting, collision and snow footprints. The original Study I wolf spline anatomy and head artwork are restored; world-space feet step independently and neck reach is bounded. The wolf's original spline geometry is now updated at the render rate. WebGL2 draws directional ink ribbons directly from cached textures; Canvas2D fallback draws contiguous tangent-aligned texture bands without per-pose offscreen rasterization. Trees outside the viewport are culled, shadows are batched, and backing resolution adapts to measured frame timing. Press F3 for renderer, FPS, p95 and maximum frame time; `redDebug()` exposes these and world diagnostics. Append `?canvas=1` to force the Canvas2D fallback. WebGL2 could not be exercised in the current headless test environment; Canvas2D was browser-tested. No combat or story yet.
+Find the stone with the red ribbon, the frozen lake, and grandmother's cottage. Follow the subtle snow trail and directions in the HUD. The wolf has its own patrol, sight with tree occlusion, hearing, memory, tracks and bait investigation. Its moods include roaming, watching, stalking, circling, approaching, threatening, chasing and retreating. Quiet movement reduces detection; running makes noise. Ice leaves no tracks. Three bread pieces can distract the wolf. Getting caught allows retry from the last landmark.
 
-Study II (generated raster-art experiment) remains in Git history at `980e056d820b1de65b53fc58406f5174ca7e6ffe`.
+- WASD/arrows or tap/drag: move
+- Shift: run
+- C / Тихо: toggle quiet walking
+- E / Хлеб: drop bread
+- H: hide UI; double-click restores it
+- F3: renderer, FPS, p95/max frame time, visible objects, quality, wolf state and sensory reason
+
+The existing arched wolf silhouette, paper texture and minimalist deciduous forest are preserved. Added cached ink pine variants, brush, rocks, stumps, lake and landmarks. The world uses deterministic chunks and an elevated orthographic camera. WebGL2 and adaptive Canvas2D fallback remain available (`?canvas=1` forces fallback). `redDebug()` exposes simulation and performance diagnostics.
+
+Verified in Chromium Canvas2D: keyboard/touch, full route via movement simulation, win/catch, bread investigation/retreat and ice tracks. Hardware WebGL2 and physical mobile performance not verified in the headless environment. Difficulty and art are prototype tuning, not final.
 
 ## DPM deployment
 
