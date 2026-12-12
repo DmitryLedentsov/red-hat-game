@@ -33,6 +33,12 @@ The wolf uses a whole-map 40-unit orientation lattice (eight headings), cached s
 
 Final Chromium checks: four distant route searches, all returned collision-free paths; one partial approach ended 189 units from its requested goal. A separate actual route-following test starting 6820 units away reached within 101 units in 62.2 simulated seconds with zero torso collisions. Twelve random-direction runs all detected the player (first evidence 26.9–35 seconds); eleven caught the player and one survived the 180-second test. Zero torso collisions in those runs. Planning is bounded and can return partial routes; the longest sampled stationary interval was 13 seconds. No runtime errors in the render smoke test. Full human playthrough and deployed build not verified.
 
+## Steady pursuit and neck poses
+
+Patrol now follows the mapped trail corridors, starting closer to the entrance. Sound samples are smoothed; stale footprint chains can be superseded by newer locally sensed prints. Global routes persist through minor evidence changes, and clear direct approaches do not force an A* search. Planning is bounded and compatible straight steps are merged after swept collision validation. The movement watchdog measures actual displacement rather than merely state age. Neck routes retain valid intermediate corners, follow accessible points along the route, and keep a compact torso-relative walking pose. Probe yaw is capped at 2.7 radians/s outside strikes (previously 5), and the head can still explore around trees.
+
+Matched six deterministic random-walk/sprint simulations: initial evidence at 18.3–23.25 simulated seconds versus 25.5–39.6 seconds in the previous version. All six eventually caught; five by 50 seconds, one at 130 seconds. Longest stationary interval 13.4 seconds. No torso collision or emergency neck reset recorded. A controlled single-trunk probe reached the far-side target without a collision or changing the side of the obstacle. Mobile-viewport render and JavaScript syntax checks passed. These are simulation checks, not human playtesting; dense terrain can still delay pursuit. Deployed build and physical-device performance not verified.
+
 ## DPM deployment
 
 Register this private repository with branch `master` and `compose.yml` on a DPM host with Git access, shared `dpm-proxy` network and Traefik HTTPS enabled:
