@@ -1,30 +1,31 @@
-# RED — Graphite Nocturne
+# RED — The Hunt / Graphite Nocturne
 
-Playable browser survival adventure and visual R&D build focused on a compressed snowy graphite forest. Open `index.html` directly or run `python3 -m http.server 8080`. Existing Nginx/DPM deployment unchanged. Previous Graphite renderer is preserved at commit `379b262d0c796f40e9f732af49be0b90d8bf985d`.
+A self-contained browser survival adventure in a snowy graphite forest. Open `index.html` directly or run `python3 -m http.server 8080`. Existing Nginx/DPM deployment is unchanged.
 
-## Controls
+## Play
+
+Reach grandmother's cottage alive. The wolf starts out of sight and searches the forest independently. Use the map to choose a route. Walking leaves shallower tracks than running; ice and bridges interrupt footprints. Standing still in dense forest reduces detection. Save sprint stamina for lateral dodges after the wolf winds up. Two huts provide optional refuge while time and the wolf keep moving. No collection quests, crafting, additional animals or breakable ice.
 
 - WASD/arrows or tap/drag — move
-- Shift / Бежать — run
-- V / Волк — toggle visual study / survival mode
-- N / Свет — switch study lighting (day, dusk, night)
+- Shift / Бежать — sprint
+- E / Укрыться — enter/leave a nearby shelter
+- M — illustrated map (pauses simulation)
+- V — toggle visual study / survival mode
+- N — switch study lighting
 - H — toggle interface
-- M — map
-- F3 — frame statistics
+- F3 — frame statistics, wolf state/evidence and track counts
 
-The game starts in survival mode with the wolf enabled. Reach grandmother's cottage alive. V toggles the peaceful visual study. The existing wolf AI, world geometry, river crossings and day/night progression remain. Wolf anatomy and attack rules are unchanged; its graphite pattern now follows its pose and paws have ground contact shadows.
+## Hunt simulation
 
-## Rendering
+Finite 3000×12950 world, approximately 2.5–3× the former travel distance. Fixed terrain-sector patrol independent of the player. Local spatially indexed footprints have sequential IDs, section breaks and fading scent; the wolf discovers only nearby traces and follows locally connected prints, investigates their end and expands a local search. Sight has a directional cone and trunk obstruction; sound gives an approximate location. Interception and predictive bite windup use observed velocity, with a committed target before impact. After two misses the wolf changes position and briefly scans before returning to the search. Dense groves slow the body; the head has independent reach. Actual planted wolf paws leave their own tracks. Snowfall erases traces progressively. Day, dusk, night and dawn cycle over 210 simulation seconds. No instant night loss.
 
-Red uses 104 cached antialiased 2D frames across eight screen-relative directions (idle + six walk + six run frames per direction). Movement determines facing with angular hysteresis; opposite side views are mirrored. The camera retains its close 69-degree downward perspective. The sprite is anchored at the feet; its horizontal bands are assigned camera-space depth using the vertical billboard projection. Trunks with possible sprite overlap are split at the actor band depths; trunks near the wolf have additional depth subdivisions. Ground-contact art, world-space footprints and cached texture mip levels remain. All elements share one Canvas2D queue. No external dependencies.
+## Art
 
-## Graphite Nocturne art pass
-
-Refined day, dusk and night palettes, ground-anchored paper grain, cached snow rubbings, four graphite shadow variants per lighting phase, asymmetric layered canopy cutouts and richer bark textures. The eight-direction character keeps its silhouette and animation; only the red palette changed. Wolf parts are rasterized on a shared coarse pixel grid and composited individually in the existing depth-sorted queue with nearest-neighbor sampling. Subtle 13 Hz visual deformation is applied to intermediate joints only; physical feet, head targeting, AI and attacks remain unchanged. No external dependencies or full-screen pixelation.
+Graphite Nocturne forest, camera, eight-direction character and wolf rig preserved. Wolf renders directly at scene resolution rather than through the low-resolution intermediary; its stepped intermediate-joint deformation and depth-sorted body parts remain. Canvas2D adaptive resolution, cached tree textures and occlusion strips.
 
 ## Verification and limitations
 
-Chromium software Canvas2D at 1400×900: all eight keyboard directions and idle facing, controlled foreground/background and partial trunk occlusion, day/dusk/night study switching, wolf watch/hunt/windup/strike transitions and JavaScript syntax checked. No runtime errors in these checks. Short movement samples approximately 37–43 FPS with p95 33.4 ms after adaptive quality reduction; not locked 60 FPS. Full playthrough and physical-device performance not validated. Depth strips remain an approximation, not a per-pixel depth buffer.
+Chromium: JS syntax, local eight-print chain and discontinuity, track-to-search transition without player location, stationary bite, shelter entry/exit, day/night/dawn and keyboard movement tested. Six fixed-route no-evasion simulations (walking and holding sprint through each crossing) were caught; a diagnostic controller that saved sprint for lateral dodges won two of three routes in ~184–187 simulated seconds, while the third controller got stuck on navigation. These are automated simulations, not human playtests; difficulty is provisional. Short software-rendered 1400×900 sample ~38 FPS, p95 33.4 ms after adaptive quality reduction; real device performance and full visual playthrough are unverified. Wolf body clearance uses soft steering rather than a full navigation mesh. The previous visual build is retained in Git history at `6d18549b6c9cee5d79e00103af827cd76384097b`.
 
 ## DPM deployment
 
