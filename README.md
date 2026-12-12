@@ -1,24 +1,22 @@
-# RED — До темноты
+# RED — Graphite Diorama
 
-A self-contained browser survival adventure, rebuilt around a 79-degree downward perspective camera. Run `index.html` directly or `python3 -m http.server 8080`. Existing Nginx/DPM deployment works unchanged. The previous camera experiment is preserved on `archive/bird-eye-study`.
+Visual R&D build focused on a compressed forest corridor, tall trunks, snow-laden graphite canopy, and near-vertical perspective. Open `index.html` directly or run `python3 -m http.server 8080`. Existing Nginx/DPM deployment unchanged. Previous playable build preserved at `archive/before-graphite`.
 
-## Play
-
-Reach grandmother's cottage alive. Open the illustrated map with M. A river separates the forest into two banks; use either bridge or the open ice shortcut. Running drains stamina and attracts the wolf. Dense groves slow movement and obstruct sight. Day turns to dusk at 42 seconds and night at 86 seconds; the wolf becomes faster and more perceptive. Night is not an instant loss. The map pauses simulation.
+## Controls
 
 - WASD/arrows or tap/drag — move
 - Shift / Бежать — run
-- M — map
-- F3 — FPS, p95 frame time, visible tree count, quality and wolf state
+- V / Волк — toggle visual study / survival mode
+- N / Свет — switch study lighting (day, dusk, night)
 - H — toggle interface
+- M — map
+- F3 — frame statistics and renderer
 
-## Rendering and simulation
+Visual study starts with the wolf disabled and no death/win condition. The player can explore the existing map. The original survival mode, wolf simulation, river and day/night progression remain accessible with V. Camera altitude is reduced to 660, pitch is 86° downward and yaw is rotated. Trunks are continuous baked graphite cutouts, canopies are cached layered stamps, and shadows use feathered graphite textures. Authored tree walls and taller trees increase framing. The optional WebGL2 atlas compositor batches the study sprites; near the cottage and in survival mode the scene uses Canvas2D. `?canvas=1` forces the fallback. No external dependencies or art assets.
 
-One XYZ perspective projection for ground, trunks, horizontal pine boughs, character, house and articulated wolf; parts are sorted by camera depth. Baked graphite/pine textures and nine intermediate palette sets, adaptive Canvas2D resolution. Four directional antialiased geometric character sprites with independent idle/walk/run animation. Finite 3000×5350 world, seeded trees organized into authored groves and paths. Wolf has a rotating spine, independently planted feet, sensory memory, tracks, stalking, hunting and a committed bite with windup/recovery. The creature can cross the river. No external dependencies or assets.
+## Verification and limitations
 
-## Verification
-
-Chromium: no runtime errors in tested cases; perspective/inverse round trip, keyboard movement, map, phase transitions, river blocking and BFS route to cottage, controlled stationary bite and lateral dodge, win condition. Full natural playthrough, physical mobile and hardware performance not validated. Art and difficulty are experimental. The new implementation uses Canvas2D only.
+Chromium Canvas2D: movement, projected ground round-trip, light switching and wolf-mode toggle tested; no runtime errors in those tests. At 1500×900 the software renderer showed about 38 FPS and p95 33.4 ms during the final short movement test, not a locked 60 FPS. Idle study can skip unchanged frames. Hardware WebGL2 unavailable in test environment, so that path is not browser-verified. Art and performance are exploratory, not final; survival balance and complete route were not retested after the visual changes.
 
 ## DPM deployment
 
