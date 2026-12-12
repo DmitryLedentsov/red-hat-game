@@ -27,6 +27,12 @@ Graphite Nocturne forest, camera, eight-direction character and wolf rig preserv
 
 Chromium: controlled open-ground bite, forward bite sector, rejection of under-body and backward bites, torso obstruction, and neck route around a synthetic trunk tested. The neck reached the far side along a collision-free centerline in the controlled case. Final twelve deterministic free-roaming simulations: eleven caught, one remained undetected for 180 simulated seconds. JS syntax and short mobile-viewport keyboard/render smoke tests passed without runtime errors. Collision is an approximate torso capsule and neck clearance, not a full articulated rigid-body simulation; local pose planning can still fail in very dense stands. The original reported geometry-spike frame was not reproduced exactly. Full route balance, human playtesting, physical-device performance and deployed build are not verified.
 
+## Global navigation
+
+The wolf uses a whole-map 40-unit orientation lattice (eight headings), cached static collision checks, incremental bounded A* search, swept capsule validation, and local steering/probing near evidence. Routes can temporarily move away from the target. Unreachable patrol targets yield a partial approach and the next sector; distant moving evidence triggers replanning. No teleportation or off-screen collision bypass. F3/redDebug expose planning and route state.
+
+Final Chromium checks: four distant route searches, all returned collision-free paths; one partial approach ended 189 units from its requested goal. A separate actual route-following test starting 6820 units away reached within 101 units in 62.2 simulated seconds with zero torso collisions. Twelve random-direction runs all detected the player (first evidence 26.9–35 seconds); eleven caught the player and one survived the 180-second test. Zero torso collisions in those runs. Planning is bounded and can return partial routes; the longest sampled stationary interval was 13 seconds. No runtime errors in the render smoke test. Full human playthrough and deployed build not verified.
+
 ## DPM deployment
 
 Register this private repository with branch `master` and `compose.yml` on a DPM host with Git access, shared `dpm-proxy` network and Traefik HTTPS enabled:
